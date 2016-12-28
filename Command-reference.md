@@ -19,8 +19,11 @@ As for types, a func-like is one of `Lambda` and `Func`; `type[]` is an array of
 
 | Command | Arity | Type        | Vectorizes? | Effect | Examples |
 |---------|-------|-------------|-------------|--------|----------|
-| `!`     |   1   | Decimal     | Yes         | Factorial; multiplies `n` by all numbers from `1` to `floor(n)`. | `3! 6 =` |
+| `!`     |   1   | Decimal     | Yes         | Factorial; multiplies `n` by all numbers from `1` to `floor(n)`. | `3!`<br>**`6`** |
+| `!`     |   1   | Func-like   | No          | Executes a function; alias for `exec`. | `3 [1+] !`<br>**`4`** |
 | `!=`    |   2   | Any, Any    | No          | Yields non-equality of arguments. |
-| `"`     |   1   | Func-like   | No          | Vectorizes `f`; alias for `oneach`. | `{ a : a 3 = }" @:foo  (1 2 3 4 5) foo (0 0 1 0 0) =` |
-| `#`     |   2   | Any, Any    | Yes (right) | Obtains member `y` from `x`. For arrays, this is equivalent to getting the `y`th member. | `(1 2 3) 1 # 2 =` <br> `ALPHA 9 get 'J' =` |
-| `#!`    |   1   | Func-like[] | n/a         | Yields a function that applies each monad `f_k` of `F` to the argument; alias for `execeach`. | `(sqrt square) #! @:t   4 t (2 16) =` |
+| `"`     |   1   | Func-like   | No          | Vectorizes `f`; alias for `oneach`. | `{ a : a 3 = }" @:foo  (1 2 3 4 5) foo`<br>**`(0 0 1 0 0)`** |
+| `#`     |   2   | Any, Any    | Yes (right) | Obtains member `y` from `x`. For arrays, this is equivalent to getting the `y`th member. | `(1 2 3) 1 #`<br>**`2`** <br> `ALPHA 9 get`<br>**`'J'`** |
+| `#!`    |   1   | Func-like[] | n/a         | Yields a function that applies each monad `f_k` of `F` to the argument; alias for `execeach`. | `(sqrt square) #! @:t`<br>`4 t`<br>**`(2 16)`** |
+| `#/`    |   1   | Func-like   | No          | Yields a function that reduces `f` over the argument. | `$+ #/ @:SUM`<br>`(1 2 3) SUM`<br>**`6`** |
+| `%`     |   2   | Decimal     | Yes         | Modulus function | `(_3 _2 _1 0 1 2 3) 2 %`<br>`(_1 0 _1 0 1 0 1)`|
