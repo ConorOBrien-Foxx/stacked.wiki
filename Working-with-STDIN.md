@@ -13,8 +13,8 @@ Then, the following code:
 
 would output
 
-   Line 1 'Hello' is of length 5
-   Line 2 'World' is of length 5
+    Line 1 'Hello' is of length 5
+    Line 2 'World' is of length 5
 
 [Try it online!](https://tio.run/nexus/stacked#@1@t4KPgp2DFpQCk1X0y81IVVP0UHIpSC4oUMosV8tMUclLz0ksyFByKM6tS1RUUFfJLS7hqFfLzcoBq///3SM3JyecKzy/KSQEA "Stacked – TIO Nexus")
 
